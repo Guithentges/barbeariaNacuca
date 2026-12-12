@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Barbearia Nacuca</title>
+<link rel="icon" href="/images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main class="login" id="tela-login" hidden>
+  <form class="login__card" id="form-login">
+    <img src="/images/logo.jpg" alt="Barbearia Nacuca" width="120">
+    <h1>Painel da barbearia</h1>
+    <p>Entre com a senha para editar preços, fotos e informações do site.</p>
+    <label class="campo">
+      <span>Senha</span>
+      <input type="password" name="senha" autocomplete="current-password" required autofocus>
+    </label>
+    <p class="erro" id="erro-login" role="alert"></p>
+    <button class="btn btn--primario btn--largo" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- PAINEL -->
+<div class="painel" id="tela-painel" hidden>
+  <header class="barra">
+    <img src="/images/logo.jpg" alt="" width="52">
+    <strong>Painel Nacuca</strong>
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button role="tab" data-aba="servicos" aria-selected="true">Serviços</button>
+      <button role="tab" data-aba="fotos" aria-selected="false">Fotos</button>
+      <button role="tab" data-aba="info" aria-selected="false">Informações</button>
+    </nav>
+    <a class="btn btn--fantasma btn--sm" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+    <button class="btn btn--texto btn--sm" id="sair" type="button">Sair</button>
+  </header>
+
+  <main class="conteudo">
+    <!-- SERVIÇOS -->
+    <section class="aba" id="aba-servicos" role="tabpanel">
+      <div class="aba__cabeca">
+        <div>
+          <h2>Serviços e preços</h2>
+          <p>Altere os valores e clique em <b>Salvar</b>. Marque a estrela para destacar um serviço no site.</p>
+        </div>
+        <button class="btn btn--primario" type="button" id="add-servico">+ Novo serviço</button>
+      </div>
+      <div class="lista" id="lista-servicos"></div>
+    </section>
+
+    <!-- FOTOS -->
+    <section class="aba" id="aba-fotos" role="tabpanel" hidden>
+      <div class="aba__cabeca">
+        <div>
+          <h2>Fotos</h2>
+          <p>As fotos aparecem na galeria do site. Sem nenhuma foto, a galeria fica escondida.</p>
+        </div>
+      </div>
+
+      <label class="upload" id="upload-galeria">
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+        <span class="upload__icone">＋</span>
+        <b>Adicionar fotos à galeria</b>
+        <span>Clique ou arraste aqui · JPG, PNG ou WEBP até 8 MB cada</span>
+      </label>
+      <div class="galeria" id="lista-fotos"></div>
+
+      <div class="bloco">
+        <h3>Foto principal (topo do site)</h3>
+        <div class="capa">
+          <img id="capa-img" alt="Foto principal atual">
+          <div>
+            <p>Aparece ao lado do título, no topo da página. Prefira fotos em pé (vertical).</p>
+            <div class="capa__acoes">
+              <label class="btn btn--fantasma">
+                <input type="file" id="capa-input" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                Trocar foto
+              </label>
+              <button class="btn btn--texto" type="button" id="capa-padrao">Voltar para a fachada</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMAÇÕES -->
+    <section class="aba" id="aba-info" role="tabpanel" hidden>
+      <div class="aba__cabeca">
+        <div>
+          <h2>Informações</h2>
+          <p>Textos, contato, endereço e horário que aparecem no site.</p>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h3>Contato e agendamento</h3>
+        <div class="grade">
+          <label class="campo"><span>WhatsApp (com DDD)</span><input data-campo="info.whatsapp" inputmode="tel" placeholder="81 99999-9999"><small>Os botões "Agendar" abrem uma conversa neste número. Se ficar vazio, eles levam ao Instagram.</small></label>
+          <label class="campo"><span>Telefone</span><input data-campo="info.telefone" inputmode="tel"></label>
+          <label class="campo"><span>Instagram (sem @)</span><input data-campo="info.instagram"></label>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h3>Endereço</h3>
+        <div class="grade">
+          <label class="campo"><span>Rua e número</span><input data-campo="info.endereco"></label>
+          <label class="campo"><span>Bairro e cidade</span><input data-campo="info.bairro"></label>
+          <label class="campo campo--cheio"><span>Busca no Google Maps</span><input data-campo="info.mapsQuery"><small>O texto usado para mostrar o mapa e o botão "Como chegar". Pode ser o nome da barbearia ou o endereço completo.</small></label>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h3>Horário de funcionamento</h3>
+        <div class="linhas" id="lista-horarios"></div>
+        <button class="btn btn--texto btn--sm" type="button" id="add-horario">+ Adicionar linha</button>
+      </div>
+
+      <div class="bloco">
+        <h3>Textos</h3>
+        <div class="grade">
+          <label class="campo"><span>Nome</span><input data-campo="info.nome"></label>
+          <label class="campo"><span>Título principal</span><input data-campo="info.slogan"></label>
+          <label class="campo campo--cheio"><span>Frase abaixo do título</span><textarea data-campo="info.subtitulo" rows="2"></textarea></label>
+          <label class="campo campo--cheio"><span>Sobre a barbearia</span><textarea data-campo="info.sobre" rows="4"></textarea></label>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h3>Diferenciais</h3>
+        <div class="linhas" id="lista-destaques"></div>
+        <button class="btn btn--texto btn--sm" type="button" id="add-destaque">+ Adicionar diferencial</button>
+      </div>
+
+      <div class="bloco">
+        <h3>Nota no Google (opcional)</h3>
+        <div class="grade">
+          <label class="campo"><span>Nota</span><input data-campo="info.notaGoogle" placeholder="4,9"></label>
+          <label class="campo"><span>Número de avaliações</span><input data-campo="info.totalAvaliacoes" inputmode="numeric" placeholder="230"></label>
+        </div>
+        <small class="dica">Se ficar vazio, a nota não aparece no site.</small>
+      </div>
+    </section>
+  </main>
+
+  <div class="salvar" id="barra-salvar" data-estado="limpo">
+    <span id="status-salvar">Tudo salvo</span>
+    <button class="btn btn--texto btn--sm" type="button" id="descartar">Desfazer</button>
+    <button class="btn btn--primario" type="button" id="salvar">Salvar alterações</button>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<template id="tpl-servico">
+  <article class="item">
+    <div class="item__ordem">
+      <button type="button" data-acao="subir" aria-label="Mover para cima">↑</button>
+      <button type="button" data-acao="descer" aria-label="Mover para baixo">↓</button>
+    </div>
+    <div class="item__campos">
+      <label class="campo campo--nome"><span>Serviço</span><input data-k="nome" required></label>
+      <label class="campo campo--preco"><span>Preço (R$)</span><input data-k="preco" inputmode="decimal" placeholder="0"></label>
+      <label class="campo campo--duracao"><span>Duração</span><input data-k="duracao" placeholder="30 min"></label>
+      <label class="campo campo--cheio"><span>Descrição</span><input data-k="descricao"></label>
+    </div>
+    <div class="item__acoes">
+      <button type="button" class="estrela" data-acao="destaque" aria-pressed="false" title="Destacar no site">★</button>
+      <button type="button" class="lixeira" data-acao="remover" title="Remover serviço" aria-label="Remover serviço">✕</button>
+    </div>
+  </article>
+</template>
+
+<template id="tpl-foto">
+  <figure class="foto">
+    <img alt="">
+    <input data-k="legenda" placeholder="Legenda (opcional)" aria-label="Legenda">
+    <div class="foto__acoes">
+      <button type="button" data-acao="subir" aria-label="Mover para antes">←</button>
+      <button type="button" data-acao="descer" aria-label="Mover para depois">→</button>
+      <button type="button" class="lixeira" data-acao="remover" aria-label="Remover foto">Remover</button>
+    </div>
+  </figure>
+</template>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>
