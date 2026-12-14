@@ -215,19 +215,21 @@ input::placeholder, textarea::placeholder { color: #5f5c57; }
   position: fixed;
   top: 5rem;
   left: 50%;
-  transform: translate(-50%, -150%);
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  visibility: hidden;
   z-index: 40;
   background: var(--verde);
   color: #0b2a14;
   font-weight: 600;
   padding: 0.8rem 1.3rem;
   border-radius: 12px;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s;
   max-width: calc(100vw - 2rem);
   text-align: center;
 }
 .aviso[data-tipo='erro'] { background: var(--vermelho); color: #2b0808; }
-.aviso.is-visivel { transform: translate(-50%, 0); }
+.aviso.is-visivel { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 760px) {
