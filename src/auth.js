@@ -57,22 +57,37 @@ function requireAuth(req, res, next) {
   res.status(401).json({ erro: 'Sessão expirada. Entre novamente.' });
 }
 
-// Very small in-memory brute-force guard: 8 tries per IP every 15 minutes.
-const attempts = new Map();
-function loginRateLimit(req, res, next) {
-  const now = Date.now();
-  const key = req.ip;
-  const entry = attempts.get(key) || { count: 0, reset: now + 15 * 60 * 1000 };
-  if (now > entry.reset) {
-    entry.count = 0;
-    entry.reset = now + 15 * 60 * 1000;
+// Very small in-memory brute-force guard: after 8 wrong passwords from one
+// IP, login is blocked for 15 minutes. Successful logins are not counted.
+const MAX_FALHAS = 8;
+const JANELA_MS = 15 * 60 * 1000;
+const falhas = new Map();
+
+function falhasDe(ip) {
+  const entry = falhas.get(ip);
+  if (entry && Date.now() > entry.reset) {
+    falhas.delete(ip);
+    return null;
   }
-  entry.count += 1;
-  attempts.set(key, entry);
-  if (entry.count > 8) {
+  return entry;
+}
+
+function loginRateLimit(req, res, next) {
+  const entry = falhasDe(req.ip);
+  if (entry && entry.count >= MAX_FALHAS) {
     return res.status(429).json({ erro: 'Muitas tentativas. Aguarde alguns minutos.' });
   }
   next();
+}
+
+function registrarFalha(req) {
+  const entry = falhasDe(req.ip) || { count: 0, reset: Date.now() + JANELA_MS };
+  entry.count += 1;
+  falhas.set(req.ip, entry);
+}
+
+function limparFalhas(req) {
+  falhas.delete(req.ip);
 }
 
 module.exports = {
@@ -82,5 +97,7 @@ module.exports = {
   clearSession,
   requireAuth,
   loginRateLimit,
+  registrarFalha,
+  limparFalhas,
   passwordConfigured: Boolean(PASSWORD),
 };

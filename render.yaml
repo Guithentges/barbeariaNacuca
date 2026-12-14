@@ -1,0 +1,19 @@
+# Configuração do Render (Blueprint). Veja o README, seção "Colocar no ar".
+services:
+  - type: web
+    name: barbearia-nacuca
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

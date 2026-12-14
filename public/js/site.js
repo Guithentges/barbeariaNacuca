@@ -53,7 +53,7 @@
 
   const mostrar = (i) => {
     atual = (i + fotos.length) % fotos.length;
-    img.src = fotos[atual].src;
+    img.src = fotos[atual].dataset.full || fotos[atual].src;
     img.alt = fotos[atual].alt;
     const cap = fotos[atual].closest('figure').querySelector('figcaption');
     legenda.textContent = cap ? cap.textContent : '';

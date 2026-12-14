@@ -186,6 +186,9 @@
   });
 
   // ---------- Fotos ----------
+  // Pede ao Cloudinary uma versão pequena, para o painel não baixar a foto original.
+  const miniatura = (url, w) =>
+    url.startsWith('https://res.cloudinary.com/') ? url.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_fill,w_${w},h_${w}/`) : url;
   function renderFotos() {
     const box = $('#lista-fotos');
     box.replaceChildren();
@@ -195,11 +198,11 @@
     site.galeria.forEach((g, i) => {
       const el = $('#tpl-foto').content.firstElementChild.cloneNode(true);
       el.dataset.i = i;
-      $('img', el).src = g.src;
+      $('img', el).src = miniatura(g.src, 500);
       $('[data-k=legenda]', el).value = g.legenda || '';
       box.append(el);
     });
-    $('#capa-img').src = site.heroImagem;
+    $('#capa-img').src = miniatura(site.heroImagem, 400);
   }
 
   $('#lista-fotos').addEventListener('input', (e) => {
@@ -241,6 +244,10 @@
   async function enviar(url, campo, arquivos) {
     if (fotosAlteradas()) {
       aviso('Salve as alterações das fotos antes de enviar novas.', 'erro');
+      return;
+    }
+    if (arquivos.length > 10) {
+      aviso('Envie no máximo 10 fotos por vez.', 'erro');
       return;
     }
     const grandes = arquivos.filter((f) => f.size > 8 * 1024 * 1024);

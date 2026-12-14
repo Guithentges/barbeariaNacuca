@@ -3,6 +3,13 @@
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 
+// Cloudinary resizes and converts on the fly; local images pass through.
+function img(url, largura) {
+  const marca = '/image/upload/';
+  if (!url.startsWith('https://res.cloudinary.com/') || !url.includes(marca)) return url;
+  return url.replace(marca, `${marca}f_auto,q_auto,c_limit,w_${largura}/`);
+}
+
 function preco(valor) {
   if (!valor) return 'Consulte';
   const [inteiro, centavos] = String(valor).replace('.', ',').split(',');
@@ -70,7 +77,7 @@ function renderGaleria(galeria) {
       (g, i) => `
         <figure class="foto reveal">
           <button type="button" class="foto__btn" data-index="${i}" aria-label="Ampliar foto${g.legenda ? `: ${esc(g.legenda)}` : ''}">
-            <img src="${esc(g.src)}" alt="${esc(g.legenda || 'Trabalho da Barbearia Nacuca')}" loading="lazy">
+            <img src="${esc(img(g.src, 800))}" data-full="${esc(img(g.src, 1800))}" alt="${esc(g.legenda || 'Trabalho da Barbearia Nacuca')}" loading="lazy">
           </button>
           ${g.legenda ? `<figcaption>${esc(g.legenda)}</figcaption>` : ''}
         </figure>`
@@ -84,7 +91,7 @@ function jsonLd(site, l) {
     '@context': 'https://schema.org',
     '@type': 'BarberShop',
     name: info.nome,
-    image: site.heroImagem,
+    image: img(site.heroImagem, 1200),
     telephone: info.telefone || undefined,
     address: {
       '@type': 'PostalAddress',
@@ -124,7 +131,7 @@ function renderSite(site) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(info.nome)}">
 <meta property="og:description" content="${esc(descricao)}">
-<meta property="og:image" content="${esc(site.heroImagem)}">
+<meta property="og:image" content="${esc(img(site.heroImagem, 1200))}">
 <link rel="icon" href="/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,7 +172,7 @@ function renderSite(site) {
       </ul>
     </div>
     <div class="hero__foto">
-      <img src="${esc(site.heroImagem)}" alt="Fachada da ${esc(info.nome)}" fetchpriority="high">
+      <img src="${esc(img(site.heroImagem, 1200))}" alt="Fachada da ${esc(info.nome)}" fetchpriority="high">
       ${info.bairro ? `<div class="hero__selo"><span>Unidade</span><b>${esc(info.bairro.split(/[,-]/)[0].trim())}</b></div>` : ''}
     </div>
   </section>
@@ -254,4 +261,4 @@ ${temGaleria ? `
 </html>`;
 }
 
-module.exports = { renderSite, esc, preco };
+module.exports = { renderSite, esc, preco, img };
