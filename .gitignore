@@ -1,4 +1,2 @@
-node_modules/
-/data/
-!.gitkeep
-.env
+.DS_Store
+.vercel
