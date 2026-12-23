@@ -34,9 +34,10 @@
         "name": "Barbearia Nacuca",
         "image": "/images/fachada.jpg",
         "telephone": "+55 81 99863-9994",
+        "openingHours": ["Mo-Fr 09:00-20:00", "Sa 09:00-17:00"],
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Av. Gov. Carlos de Lima Cavalcante, 1598, Loja 01",
+          "streetAddress": "Av. Gov. Carlos de Lima Cavalcante, 1598",
           "addressLocality": "Olinda",
           "addressRegion": "PE",
           "addressCountry": "BR"
@@ -139,13 +140,13 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" /></svg
-              ><span><b>Segunda a sexta</b>9h às 20h</span>
+              ><span><b>Segunda a sábado</b>Seg a sex: 9h às 20h · Sáb: 9h às 17h</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 21s-7-6.1-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.9 12 21 12 21z" />
                 <circle cx="12" cy="9.5" r="2.5" /></svg
-              ><span><b>Av. Gov. Carlos de Lima Cavalcante, 1598, Loja 01</b>Casa Caiada, Olinda - PE</span>
+              ><span><b>Av. Gov. Carlos de Lima Cavalcante, 1598</b>Casa Caiada, Olinda - PE</span>
             </li>
           </ul>
         </div>
@@ -156,11 +157,14 @@
 
       <div class="faixa" aria-hidden="true">
         <div class="faixa__trilho">
-          <span>Corte</span><span>Barba</span><span>Corte + Barba</span><span>Pigmentação</span><span>Sobrancelha</span
-          ><span>Hidratação</span><span>Corte</span><span>Barba</span><span>Corte + Barba</span><span>Pigmentação</span
-          ><span>Sobrancelha</span><span>Hidratação</span><span>Corte</span><span>Barba</span><span>Corte + Barba</span
-          ><span>Pigmentação</span><span>Sobrancelha</span><span>Hidratação</span><span>Corte</span><span>Barba</span
-          ><span>Corte + Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Hidratação</span>
+          <div class="faixa__grupo">
+            <span>Corte</span><span>Barba</span><span>Corte + Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Hidratação</span>
+            <span>Corte</span><span>Barba</span><span>Corte + Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Hidratação</span>
+          </div>
+          <div class="faixa__grupo">
+            <span>Corte</span><span>Barba</span><span>Corte + Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Hidratação</span>
+            <span>Corte</span><span>Barba</span><span>Corte + Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Hidratação</span>
+          </div>
         </div>
       </div>
 
@@ -332,7 +336,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M12 21s-7-6.1-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.9 12 21 12 21z" />
               <circle cx="12" cy="9.5" r="2.5" /></svg
-            ><span>Av. Gov. Carlos de Lima Cavalcante, 1598, Loja 01<br />Casa Caiada, Olinda - PE</span>
+            ><span>Av. Gov. Carlos de Lima Cavalcante, 1598<br />Casa Caiada, Olinda - PE</span>
           </address>
 
           <table class="horarios">
@@ -346,7 +350,7 @@
               </tr>
               <tr>
                 <th scope="row">Sábado</th>
-                <td>9h às 18h</td>
+                <td>9h às 17h</td>
               </tr>
               <tr>
                 <th scope="row">Domingo</th>
@@ -383,7 +387,7 @@
         <div class="onde__mapa reveal">
           <iframe
             src="https://www.google.com/maps?q=Av.%20Gov.%20Carlos%20de%20Lima%20Cavalcante%2C%201598%2C%20Casa%20Caiada%2C%20Olinda%20-%20PE&amp;output=embed"
-            title="Mapa: Av. Gov. Carlos de Lima Cavalcante, 1598, Loja 01"
+            title="Mapa: Av. Gov. Carlos de Lima Cavalcante, 1598"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
@@ -410,7 +414,7 @@
 
     <footer class="rodape">
       <img src="./images/logo.jpg" alt="Barbearia Nacuca" width="96" height="70" loading="lazy" />
-      <p>Av. Gov. Carlos de Lima Cavalcante, 1598, Loja 01 · Casa Caiada, Olinda - PE</p>
+      <p>Av. Gov. Carlos de Lima Cavalcante, 1598 · Casa Caiada, Olinda - PE</p>
       <p class="rodape__mini">© 2026 Barbearia Nacuca</p>
     </footer>
 

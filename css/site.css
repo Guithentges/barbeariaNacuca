@@ -183,25 +183,31 @@ h1, h2, h3 {
   margin: 1rem -2rem;
   padding: 0.9rem 0;
 }
+/* Duas cópias iguais: andar 50% emenda o fim de uma no começo da outra. */
 .faixa__trilho {
   display: flex;
   width: max-content;
-  animation: faixa 38s linear infinite;
+  animation: faixa 32s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
+.faixa__grupo { display: flex; flex-shrink: 0; }
 .faixa span {
   font-family: var(--display);
   font-stretch: 120%;
   font-weight: 900;
   font-size: 1.35rem;
+  line-height: 1.2;
   text-transform: uppercase;
-  padding: 0 1.6rem;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 3.2rem;
 }
-.faixa span::after { content: '✦'; font-size: 1rem; }
-@keyframes faixa { to { transform: translateX(-50%); } }
+.faixa span::after { content: '✦'; font-size: 1rem; margin: 0 1.8rem; }
+@keyframes faixa {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
 
 /* ---------- Seções ---------- */
 .secao { max-width: var(--largura); margin: 0 auto; padding: 7rem 1.5rem; }
@@ -456,6 +462,7 @@ h1, h2, h3 {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .faixa__trilho { animation: none; }
+  .topo__nav, .topo__nav a { transition: none !important; }
   .btn:hover { transform: none; }
 }
 
@@ -482,7 +489,7 @@ h1, h2, h3 {
     border-radius: 12px;
     cursor: pointer;
   }
-  .topo__menu span { display: block; width: 18px; height: 2px; background: var(--texto); transition: transform 0.25s ease; }
+  .topo__menu span { display: block; width: 18px; height: 2px; background: var(--texto); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
   .topo__menu[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .topo__menu[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
   .topo__nav {
@@ -493,12 +500,38 @@ h1, h2, h3 {
     flex-direction: column;
     gap: 0;
     background: rgba(11, 11, 11, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--linha);
     padding: 0.5rem 1.5rem 1.2rem;
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
   }
-  .topo__nav.is-open { display: flex; }
-  .topo__nav a { padding: 0.95rem 0; font-size: 1.05rem; color: var(--texto); border-bottom: 1px solid var(--linha); }
+  .topo__nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  }
+  .topo__nav a {
+    padding: 0.95rem 0;
+    font-size: 1.05rem;
+    color: var(--texto);
+    border-bottom: 1px solid var(--linha);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.3s ease;
+  }
+  .topo__nav a:last-child { border-bottom: 0; }
+  .topo__nav.is-open a { opacity: 1; transform: none; }
+  .topo__nav.is-open a:nth-child(2) { transition-delay: 0.04s; }
+  .topo__nav.is-open a:nth-child(3) { transition-delay: 0.08s; }
+  .topo__nav.is-open a:nth-child(4) { transition-delay: 0.12s; }
+  .topo__nav.is-open a:nth-child(5) { transition-delay: 0.16s; }
   .topo.menu-aberto { background: rgba(11, 11, 11, 0.97); }
 
   .hero { padding: 6.5rem 1.25rem 3rem; }
@@ -506,6 +539,12 @@ h1, h2, h3 {
   .hero__fatos { flex-direction: column; gap: 1rem; margin-top: 2.2rem; }
   .secao { padding: 5rem 1.25rem; }
   .servicos { grid-template-columns: 1fr; }
+  .faixa { padding: 0.75rem 0; }
+  .faixa span { font-size: 1.05rem; }
+  .faixa span::after { font-size: 0.8rem; margin: 0 1.2rem; }
+  .faixa__trilho { animation-duration: 15s; }
+  /* No celular basta uma vez a lista por cópia: a faixa fica curta e leve. */
+  .faixa__grupo span:nth-child(n + 7) { display: none; }
   .servico { padding: 1.4rem 1.3rem; }
   .servico h3 { font-size: 1.15rem; }
   .servico__preco { font-size: 1.25rem; }
