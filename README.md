@@ -8,7 +8,8 @@ Landing page da Barbearia Nacuca (Casa Caiada, Olinda). Site estático: HTML, CS
 index.html     todo o conteúdo do site
 css/site.css   estilos
 js/site.js     menu do celular, animações e foto ampliada
-images/        logo e fachada
+images/        logo, fachada e ícones da aba do navegador
+favicon.ico    ícone da aba (chapéu redondo)
 vercel.json    cabeçalhos de cache e segurança na Vercel
 ```
 
@@ -22,7 +23,7 @@ Tudo está no `index.html`:
 
 - **Preços e serviços:** procure por `class="servico"`. Cada serviço é um bloco `<article>` com nome, preço, descrição e duração. Para o selo "Mais pedido", use `class="servico servico--destaque"`.
 - **Horários, endereço e telefone:** procure por `Onde estamos`. O horário também aparece no topo, logo abaixo do título.
-- **WhatsApp:** hoje os botões "Agendar" levam ao Instagram (`https://ig.me/m/barbearianacuca`). Para mandar ao WhatsApp, troque esses links por `https://wa.me/5581XXXXXXXXX?text=Olá!%20Quero%20agendar%20um%20horário.`, com o número completo.
+- **WhatsApp:** os botões "Agendar" abrem conversa com (81) 99863-9994. Para trocar o número, procure por `wa.me/5581998639994` e substitua em todos os lugares.
 - **Fotos:** há uma seção de galeria comentada no `index.html` (procure por `FOTOS:`). Coloque as fotos em `images/galeria/` e siga as instruções do comentário.
 
 ## Publicar na Vercel (grátis)
